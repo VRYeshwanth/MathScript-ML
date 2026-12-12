@@ -11,7 +11,7 @@ def create_dataloaders(
 ):
     image_dir = Path(image_dir)
     splits_dir = Path(splits_dir)
-    
+
     transform = transforms.Compose([
         transforms.ToTensor()
     ])
@@ -59,22 +59,3 @@ def create_dataloaders(
     )
 
     return train_dataloader, val_dataloader, test_dataloader
-
-
-ROOT_DIR = Path().cwd() / ".." / "MathScript-ML"
-IMAGE_DIR = ROOT_DIR / "data" / "processed" / "v001"
-SPLITS_DIR = ROOT_DIR / "data" / "splits" / "v001"
-
-train_loader, val_loader, test_loader = create_dataloaders(
-    image_dir=IMAGE_DIR,
-    splits_dir=SPLITS_DIR,
-    batch_size=64,
-    num_workers=0
-)
-
-images, labels = next(iter(train_loader))
-
-print(images.shape)
-print(labels.shape)
-print(images.dtype)
-print(labels.dtype)
