@@ -11,7 +11,7 @@ from src.training.trainer import fit
 from src.evaluation.evaluator import evaluate_checkpoint
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-EXPERIMENT_NAME = 'compact_cnn_2x2_augmented'
+EXPERIMENT_NAME = 'compact_cnn_4x4_augmented'
 DATASET_VERSION = 'v001'
 NUM_CLASSES = 40
 BATCH_SIZE = 64
@@ -52,7 +52,7 @@ def main():
         batch_size=BATCH_SIZE, num_workers=NUM_WORKERS,
         train_transform=train_transform, eval_transform=eval_transform)
     
-    model = CompactCNN(num_classes=NUM_CLASSES, dropout=DROPOUT, pool_size=2).to(device)
+    model = CompactCNN(num_classes=NUM_CLASSES, dropout=DROPOUT, pool_size=4).to(device)
     criterion = nn.CrossEntropyLoss()
     optimizer = optim.Adam(model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY)
     scheduler = None
