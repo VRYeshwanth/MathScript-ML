@@ -11,7 +11,7 @@ from src.training.trainer import fit
 from src.evaluation.evaluator import evaluate_checkpoint
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-EXPERIMENT_NAME = 'cnn_scheduler'
+EXPERIMENT_NAME = 'cnn_augmented_scheduler'
 DATASET_VERSION = 'v001'
 NUM_CLASSES = 40
 BATCH_SIZE = 64
@@ -39,6 +39,11 @@ def main():
     results_dir = ROOT_DIR / 'results' / EXPERIMENT_NAME
 
     train_transform = transforms.Compose([
+        transforms.RandomAffine(
+            degrees=10,
+            translate=(0.1, 0.1),
+            scale=(0.8, 1.1)
+        ),
         transforms.ToTensor(),
     ])
     eval_transform = transforms.ToTensor()
@@ -54,7 +59,7 @@ def main():
         optimizer=optimizer,
         mode="min", # Monitor decreasing val loss
         factor=0.5, # Halve the learning rate
-        patience=3, # Tolerate 3 successive epochs without sufficient improvement
+        patience=2, # Tolerate 3 successive epochs without sufficient improvement
         min_lr=1e-6 # Minimum permitted learning rate
     )
 
