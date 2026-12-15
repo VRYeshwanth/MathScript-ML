@@ -1,4 +1,20 @@
-.venv
+# Python
+__pycache__/
+*.py[cod]
 
+# Virtual environments
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datasets
 /data/
-__pycache__
+
+# Model weights
+*.pth
+*.pt
+
+# Environment variables
+.env
