@@ -1,0 +1,14 @@
+{
+    "accuracy": 0.9923809523809524,
+    "macro_precision": 0.9930769230769231,
+    "macro_recall": 0.9923076923076923,
+    "macro_f1": 0.9923458064923583,
+    "weighted_f1": 0.9923530221283915,
+    "split": "validation",
+    "checkpoint_epoch": 30,
+    "num_samples": 525,
+    "correct_predictions": 521,
+    "incorrect_predictions": 4,
+    "mean_correct_confidence": 0.991360068321228,
+    "mean_incorrect_confidence": 0.6089254021644592
+}
