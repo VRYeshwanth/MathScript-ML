@@ -38,7 +38,7 @@ def main(seed):
     splits_dir = ROOT_DIR / 'data' / 'splits' / DATASET_VERSION
 
     experiment_name = f"{EXPERIMENT_NAME}_seed{seed}"
-    results_dir = ROOT_DIR / "results" / experiment_name
+    results_dir = ROOT_DIR / "results" / DATASET_VERSION / experiment_name
 
     train_transform = transforms.Compose([
         transforms.RandomAffine(
