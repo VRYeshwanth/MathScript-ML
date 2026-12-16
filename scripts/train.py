@@ -6,12 +6,12 @@ import torch
 from torch import nn, optim
 from torchvision import transforms
 from src.data.dataloader import create_dataloaders
-from src.models.cnn import CustomCNN
+from src.models.compact_cnn import CompactCNN
 from src.training.trainer import fit
 from src.evaluation.evaluator import evaluate_checkpoint
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-EXPERIMENT_NAME = 'cnn_augmented_seed2026'
+EXPERIMENT_NAME = 'compact_cnn_2x2_augmented'
 DATASET_VERSION = 'v001'
 NUM_CLASSES = 40
 BATCH_SIZE = 64
@@ -20,23 +20,25 @@ LEARNING_RATE = 0.001
 WEIGHT_DECAY = 0.0
 DROPOUT = 0.3
 EPOCHS = 30
-SEED = 2026
+SEEDS = [123, 2026]
 
 
-def main():
+def main(seed):
 
-    random.seed(SEED)
-    np.random.seed(SEED)
-    torch.manual_seed(SEED)
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
 
     if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(SEED)
+        torch.cuda.manual_seed_all(seed)
 
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
     dataset_dir = ROOT_DIR / 'data' / 'processed' / DATASET_VERSION
     splits_dir = ROOT_DIR / 'data' / 'splits' / DATASET_VERSION
-    results_dir = ROOT_DIR / 'results' / EXPERIMENT_NAME
+
+    experiment_name = f"{EXPERIMENT_NAME}_seed{seed}"
+    results_dir = ROOT_DIR / "results" / experiment_name
 
     train_transform = transforms.Compose([
         transforms.RandomAffine(
@@ -52,7 +54,7 @@ def main():
         batch_size=BATCH_SIZE, num_workers=NUM_WORKERS,
         train_transform=train_transform, eval_transform=eval_transform)
     
-    model = CustomCNN(num_classes=NUM_CLASSES, dropout=DROPOUT).to(device)
+    model = CompactCNN(num_classes=NUM_CLASSES, dropout=DROPOUT, pool_size=2).to(device)
     criterion = nn.CrossEntropyLoss()
     optimizer = optim.Adam(model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY)
     scheduler = None
@@ -60,10 +62,10 @@ def main():
     results_dir.mkdir(parents=True, exist_ok=False)
 
     config = dict(
-        experiment_name=EXPERIMENT_NAME,
+        experiment_name=experiment_name,
         model=model.__class__.__name__,
         dataset_version=DATASET_VERSION,
-        seed=SEED,
+        seed=seed,
         num_classes=NUM_CLASSES,
         batch_size=BATCH_SIZE,
         num_workers=NUM_WORKERS,
@@ -104,4 +106,9 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    for seed in SEEDS:
+        print(f"\n{'=' * 50}")
+        print(f"Running {EXPERIMENT_NAME} | Seed: {seed}")
+        print(f"{'=' * 50}\n")
+
+        main(seed)
