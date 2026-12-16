@@ -11,7 +11,7 @@ from src.training.trainer import fit
 from src.evaluation.evaluator import evaluate_checkpoint
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-EXPERIMENT_NAME = 'cnn_augmented_seed123'
+EXPERIMENT_NAME = 'cnn_augmented_seed2026'
 DATASET_VERSION = 'v001'
 NUM_CLASSES = 40
 BATCH_SIZE = 64
@@ -20,7 +20,7 @@ LEARNING_RATE = 0.001
 WEIGHT_DECAY = 0.0
 DROPOUT = 0.3
 EPOCHS = 30
-SEED = 123
+SEED = 2026
 
 
 def main():
