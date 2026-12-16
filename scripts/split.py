@@ -2,7 +2,9 @@ import pandas as pd
 from pathlib import Path
 from sklearn.model_selection import train_test_split
 
-DIR_PATH = (Path.cwd() / ".." / "MathScript-ML" / "data" / "processed" / "v001").resolve()
+DATASET_VERSION = "v002"
+
+DIR_PATH = (Path.cwd() / ".." / "MathScript-ML" / "data" / "processed" / DATASET_VERSION).resolve()
 METADATA_PATH = DIR_PATH / "metadata.csv"
 
 metadata = pd.read_csv(METADATA_PATH)
@@ -23,7 +25,7 @@ val_df, test_df = train_test_split(
     stratify=temp_stratify
 )
 
-SPLITS_DIR = (Path.cwd() / ".." / "MathScript-ML" / "data" / "splits" / "v001").resolve()
+SPLITS_DIR = (Path.cwd() / ".." / "MathScript-ML" / "data" / "splits" / DATASET_VERSION).resolve()
 SPLITS_DIR.mkdir(parents=True, exist_ok=True)
 
 train_df.to_csv(SPLITS_DIR / "train.csv", index=False)
