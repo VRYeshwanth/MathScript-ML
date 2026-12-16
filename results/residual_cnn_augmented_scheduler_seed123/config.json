@@ -1,0 +1,23 @@
+{
+    "experiment_name": "residual_cnn_augmented_scheduler_seed123",
+    "model": "ResidualCNN",
+    "dataset_version": "v001",
+    "seed": 123,
+    "num_classes": 40,
+    "batch_size": 64,
+    "num_workers": 0,
+    "dropout": 0.3,
+    "epochs": 30,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "optimizer": "Adam",
+    "loss": "CrossEntropyLoss",
+    "scheduler": "<torch.optim.lr_scheduler.ReduceLROnPlateau object at 0x0000015FA143E6C0>",
+    "train_transform": "Compose(\n    RandomAffine(degrees=[-10.0, 10.0], translate=(0.1, 0.1), scale=(0.8, 1.1))\n    ToTensor()\n)",
+    "eval_transform": "ToTensor()",
+    "checkpoint_criterion": "val_loss",
+    "device": "cuda",
+    "train_samples": 2450,
+    "val_samples": 525,
+    "pytorch_version": "2.14.1+cu130"
+}
