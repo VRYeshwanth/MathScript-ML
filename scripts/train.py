@@ -6,12 +6,12 @@ import torch
 from torch import nn, optim
 from torchvision import transforms
 from src.data.dataloader import create_dataloaders
-from src.models.residual_cnn import ResidualCNN
+from src.models.resnet18 import ResNet18
 from src.training.trainer import fit
 from src.evaluation.evaluator import evaluate_checkpoint
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-EXPERIMENT_NAME = 'residual_cnn_augmented_scheduler'
+EXPERIMENT_NAME = 'resnet18_augmented'
 DATASET_VERSION = 'v001'
 NUM_CLASSES = 40
 BATCH_SIZE = 64
@@ -52,16 +52,10 @@ def main():
         batch_size=BATCH_SIZE, num_workers=NUM_WORKERS,
         train_transform=train_transform, eval_transform=eval_transform)
     
-    model = ResidualCNN(num_classes=NUM_CLASSES, dropout=DROPOUT).to(device)
+    model = ResNet18(num_classes=NUM_CLASSES, dropout=DROPOUT).to(device)
     criterion = nn.CrossEntropyLoss()
     optimizer = optim.Adam(model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY)
-    scheduler = optim.lr_scheduler.ReduceLROnPlateau(
-        optimizer=optimizer,
-        mode="min",
-        factor=0.5,
-        patience=2,
-        min_lr=1e-6
-    )
+    scheduler = None
 
     results_dir.mkdir(parents=True, exist_ok=False)
 
