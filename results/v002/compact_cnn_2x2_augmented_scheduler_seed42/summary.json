@@ -1,0 +1,13 @@
+{
+    "best_epoch": 28,
+    "best_val_loss": 0.07533554462692164,
+    "best_val_accuracy": 98.20971867007673,
+    "max_val_accuracy": 98.20971867007673,
+    "final_train_loss": 0.2439936438668047,
+    "final_train_accuracy": 92.21597916952172,
+    "final_val_loss": 0.07792230284370272,
+    "final_val_accuracy": 98.08184143222506,
+    "total_parameters": 163944,
+    "trainable_parameters": 163944,
+    "training_time_seconds": 107.2586
+}
